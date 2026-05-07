@@ -8,7 +8,7 @@ A reusable structured logger package built on `zerolog` with hourly file rotatio
 import "github.com/Rafay106/jsonlogger"
 
 func main() {
-    log, err := logger.New(logger.Config{
+    log, err := jsonlogger.New(jsonlogger.Config{
         Level:         "info",
         Dir:           "logs",
         Project:       "geonavi",
@@ -23,13 +23,13 @@ func main() {
     }
     defer log.Close()
 
-    logger.Log.Info().Msg("starting application")
+    jsonlogger.Log.Info().Msg("starting application")
 }
 ```
 
 ## Notes
 
-- Use the global `logger.Log` instance for structured logging across packages.
+- Use the global `jsonlogger.Log` instance for structured logging across packages.
 - Configure `Project`, `AppID`, and `ServerID` for app/server-level log filtering.
 - Set `EnableStdout` or `EnableFile` to control output destinations.
 - Update the module path in `go.mod` to your repository path before publishing.
